@@ -4,7 +4,7 @@ const isPagesBuild = process.env.GITHUB_ACTIONS === "true";
 
 const nextConfig: NextConfig = {
   typedRoutes: true,
-  output: "export",
+  output: isPagesBuild ? "export" : undefined,
   trailingSlash: true,
   basePath: isPagesBuild ? "/Music_Rumicube_1st" : undefined,
   assetPrefix: isPagesBuild ? "/Music_Rumicube_1st/" : undefined
